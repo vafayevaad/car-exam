@@ -1,0 +1,30 @@
+{
+  message: 'Warn Logger',
+  level: 'warn',
+  timestamp: '2026-06-12T08:45:31.830Z'
+}
+{
+  message: 'Error Logger',
+  level: 'error',
+  timestamp: '2026-06-12T08:45:31.831Z'
+}
+{
+  message: 'Info Logger',
+  level: 'info',
+  timestamp: '2026-06-12T08:45:31.832Z'
+}
+{
+  message: 'Warn Logger',
+  level: 'warn',
+  timestamp: '2026-06-12T08:47:22.377Z'
+}
+{
+  message: 'Error Logger',
+  level: 'error',
+  timestamp: '2026-06-12T08:47:22.379Z'
+}
+{
+  message: 'Info Logger',
+  level: 'info',
+  timestamp: '2026-06-12T08:47:22.379Z'
+}
