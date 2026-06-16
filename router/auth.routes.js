@@ -1,7 +1,7 @@
 const { Router } = require("express");
 const { register, login, verify, logout, forgotPassword, changePassword, getProfile } = require("../controller/auth.controller");
 const refreshToken = require("../middleware/refresh-token");
-const adminChecker = require("../middleware/admin.checker");
+const authmiddleware = require("../middleware/auth.middleware");
 
 const Authrouter = Router();
 
@@ -12,6 +12,6 @@ Authrouter.get("/refresh", refreshToken)
 Authrouter.get("/logout", logout)
 Authrouter.post("/forgot_password", forgotPassword)
 Authrouter.post("/change_password", changePassword)
-Authrouter.get("/profile", adminChecker, getProfile)
+Authrouter.get("/profile", authmiddleware, getProfile)
 
 module.exports = Authrouter

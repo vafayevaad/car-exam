@@ -25,7 +25,7 @@ const carSchema = new mongoose.Schema(
     },
     transmission: {
       type: String,
-      enum: ["Automatic", "Manual"],
+      enum: ["Automatic", "Mechanic"],
       required: true,
     },
     mileage: {
@@ -38,6 +38,10 @@ const carSchema = new mongoose.Schema(
     images: {
       type: [String],
       default: [],
+    },
+    createdBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
     },
   },
   { timestamps: true }

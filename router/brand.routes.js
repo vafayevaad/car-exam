@@ -9,8 +9,8 @@ const brandRouter = Router()
 
 brandRouter.get("/get_all_brands", authorization, getAllBrands)
 brandRouter.get("/get_one_brand/:id", authorization, getOneBrand)
-brandRouter.post("/add_brand", adminChecker, authmiddleware, multer.single("logo"), addBrand)
-brandRouter.put("/update_brand/:id", adminChecker, authmiddleware, multer.single("logo"), updateBrand)
-brandRouter.delete("/delete_brand/:id", adminChecker, authmiddleware, deleteBrand)
+brandRouter.post("/add_brand", multer.single("logo"), authmiddleware, adminChecker, addBrand)
+brandRouter.put("/update_brand/:id", multer.single("logo"), authmiddleware, adminChecker, updateBrand)
+brandRouter.delete("/delete_brand/:id", authmiddleware, adminChecker, deleteBrand)
 
 module.exports = brandRouter

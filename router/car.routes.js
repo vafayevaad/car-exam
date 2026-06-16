@@ -11,8 +11,8 @@ carRouter.get("/get_all_cars", authorization, getAllCars)
 carRouter.get("/get_one_car/:id", authorization, getOneCar)
 carRouter.get("/get_cars_by_brand/:brandId", authorization, getCarsByBrand)
 carRouter.get("/search", authorization, search)
-carRouter.post("/add_car", adminChecker, authmiddleware, multer.array("images"), addCar)
-carRouter.put("/update_car/:id", adminChecker, authmiddleware,  updateCar)
-carRouter.delete("/delete_car/:id", adminChecker, authmiddleware, deleteCar)
+carRouter.post("/add_car", authmiddleware, adminChecker, multer.array("images"), addCar)
+carRouter.put("/update_car/:id", authmiddleware, adminChecker,  updateCar)
+carRouter.delete("/delete_car/:id", authmiddleware, adminChecker, deleteCar)
 
 module.exports = carRouter

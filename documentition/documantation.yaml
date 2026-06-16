@@ -1,0 +1,413 @@
+openapi: 3.0.0
+info:
+  title: Car Exam API
+  version: 1.0.0
+  description: To'liq imtihon talablari asosida tayyorlangan API dökümantatsiyasi (Car & Brand Management)
+
+servers:
+  - url: http://localhost:4001
+    description: Development server
+
+paths:
+  /register:
+    post:
+      summary: Yangi foydalanuvchini ro'yxatdan o'tkazish
+      tags:
+        - Auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  default: "johndoe"
+                email:
+                  type: string
+                  default: "john@gmail.com"
+                password:
+                  type: string
+                  default: "123456"
+      responses:
+        "201":
+          description: Ro'yxatdan o'tdi, OTP yuborildi.
+
+  /verify:
+    post:
+      summary: OTP kodni tasdiqlash
+      tags:
+        - Auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  default: "john@gmail.com"
+                code:
+                  type: string
+                  default: "123456"
+      responses:
+        "200":
+          description: Pochta tasdiqlandi.
+
+  /login:
+    post:
+      summary: Tizimga kirish (Login)
+      tags:
+        - Auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  default: "john@gmail.com"
+                password:
+                  type: string
+                  default: "123456"
+      responses:
+        "200":
+          description: Tokenlar muvaffaqiyatli qaytarildi.
+
+  /logout:
+    post:
+      summary: Tizimdan chiqish
+      tags:
+        - Auth
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Muvaffaqiyatli chiqildi.
+
+  /refreshToken:
+    post:
+      summary: Access Tokenni yangilash
+      tags:
+        - Auth
+      responses:
+        "200":
+          description: Yangi access token berildi.
+
+  /forgot-password:
+    post:
+      summary: Parolni unutganda tiklash so'rovi
+      tags:
+        - Auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  default: "john@gmail.com"
+      responses:
+        "200":
+          description: Tiklash kodi yuborildi.
+
+  /change-password:
+    put:
+      summary: Parolni o'zgartirish
+      tags:
+        - Auth
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                oldPassword:
+                  type: string
+                newPassword:
+                  type: string
+      responses:
+        "200":
+          description: Parol yangilandi.
+
+  /profile:
+    get:
+      summary: Foydalanuvchi profili (Admin bo'lsa o'zi qo'shgan ma'lumotlar ham chiqadi)
+      tags:
+        - Profile
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Profil ma'lumotlari yuklandi.
+
+  /get_all_brands:
+    get:
+      summary: Barcha brendlarni olish
+      tags:
+        - Brands (Categories)
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Brendlar ro'yxati.
+
+  /get_one_brand/{id}:
+    get:
+      summary: Bitta brendni ID bo'yicha olish
+      tags:
+        - Brands (Categories)
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Brend topildi.
+
+  /add_brand:
+    post:
+      summary: Yangi brend qo'shish (Faqat Admin)
+      tags:
+        - Brands (Categories)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  default: "BMW"
+                logo:
+                  type: string
+                  format: binary
+      responses:
+        "201":
+          description: Brend yaratildi.
+
+  /update_brand/{id}:
+    put:
+      summary: Brendni tahrirlash (Faqat Admin)
+      tags:
+        - Brands (Categories)
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                logo:
+                  type: string
+                  format: binary
+      responses:
+        "200":
+          description: Brend yangilandi.
+
+  /delete_brand/{id}:
+    delete:
+      summary: Brendni o'chirish (Faqat Admin)
+      tags:
+        - Brands (Categories)
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Brend o'chirildi.
+
+  /get_all_cars:
+    get:
+      summary: Barcha mashinalarni olish
+      tags:
+        - Cars
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Mashinalar ro'yxati.
+
+  /get_one_car/{id}:
+    get:
+      summary: Bitta mashinani ID bo'yicha olish
+      tags:
+        - Cars
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Mashina topildi.
+
+  /get_cars_by_brand/{brandId}:
+    get:
+      summary: Muayyan brendga (category) tegishli mashinalarni olish
+      tags:
+        - Cars
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: brandId
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Brendga tegishli mashinalar ro'yxati.
+
+  /add_car:
+    post:
+      summary: Yangi mashina qo'shish (Faqat Admin)
+      tags:
+        - Cars
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                brand:
+                  type: string
+                  default: "65cb1a2b3c4d5e6f7a8b9c0d"
+                model:
+                  type: string
+                  default: "M3"
+                year:
+                  type: number
+                  default: 2022
+                engine:
+                  type: string
+                  default: "3.0L"
+                mileage:
+                  type: number
+                  default: 0
+                color:
+                  type: string
+                  default: "black"
+                price:
+                  type: number
+                  default: 50000
+                description:
+                  type: string
+                  default: "Car description"
+                image:
+                  type: string
+                  format: binary
+                transmission:
+                  type: string
+                  enum: ["automatic", "mechanic"]
+      responses:
+        "201":
+          description: Mashina qo'shildi.
+
+  /update_car/{id}:
+    put:
+      summary: Mashinani tahrirlash (Faqat Admin)
+      tags:
+        - Cars
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                brand:
+                  type: string
+                model:
+                  type: string
+                year:
+                  type: number
+                engine:
+                  type: string
+                mileage:
+                  type: number
+                color:
+                  type: string
+                price:
+                  type: number
+                description:
+                  type: string
+                image:
+                  type: string
+                  format: binary
+                transmission:
+                  type: string
+                  enum: ["automatic", "mechanic"]
+                  default: "automatic"
+      responses:
+        "200":
+          description: Mashina yangilandi.
+
+  /delete_car/{id}:
+    delete:
+      summary: Mashinani o'chirish (Faqat Admin)
+      tags:
+        - Cars
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Mashina o'chirildi.
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

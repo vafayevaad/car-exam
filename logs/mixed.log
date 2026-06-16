@@ -28,3 +28,138 @@
   level: 'info',
   timestamp: '2026-06-12T08:47:22.379Z'
 }
+{
+  message: 'Warn Logger',
+  level: 'warn',
+  timestamp: '2026-06-15T10:02:43.677Z'
+}
+{
+  message: 'Error Logger',
+  level: 'error',
+  timestamp: '2026-06-15T10:02:43.678Z'
+}
+{
+  message: 'Info Logger',
+  level: 'info',
+  timestamp: '2026-06-15T10:02:43.678Z'
+}
+{
+  message: 'Warn Logger',
+  level: 'warn',
+  timestamp: '2026-06-15T10:02:48.032Z'
+}
+{
+  message: 'Error Logger',
+  level: 'error',
+  timestamp: '2026-06-15T10:02:48.034Z'
+}
+{
+  message: 'Info Logger',
+  level: 'info',
+  timestamp: '2026-06-15T10:02:48.035Z'
+}
+{
+  message: 'Warn Logger',
+  level: 'warn',
+  timestamp: '2026-06-15T10:06:00.905Z'
+}
+{
+  message: 'Error Logger',
+  level: 'error',
+  timestamp: '2026-06-15T10:06:00.907Z'
+}
+{
+  message: 'Info Logger',
+  level: 'info',
+  timestamp: '2026-06-15T10:06:00.913Z'
+}
+{
+  message: 'Warn Logger',
+  level: 'warn',
+  timestamp: '2026-06-15T10:11:38.982Z'
+}
+{
+  message: 'Error Logger',
+  level: 'error',
+  timestamp: '2026-06-15T10:11:38.984Z'
+}
+{
+  message: 'Info Logger',
+  level: 'info',
+  timestamp: '2026-06-15T10:11:38.984Z'
+}
+{
+  message: 'Warn Logger',
+  level: 'warn',
+  timestamp: '2026-06-15T10:12:15.106Z'
+}
+{
+  message: 'Error Logger',
+  level: 'error',
+  timestamp: '2026-06-15T10:12:15.108Z'
+}
+{
+  message: 'Info Logger',
+  level: 'info',
+  timestamp: '2026-06-15T10:12:15.108Z'
+}
+{
+  message: 'Warn Logger',
+  level: 'warn',
+  timestamp: '2026-06-15T10:14:01.039Z'
+}
+{
+  message: 'Error Logger',
+  level: 'error',
+  timestamp: '2026-06-15T10:14:01.044Z'
+}
+{
+  message: 'Info Logger',
+  level: 'info',
+  timestamp: '2026-06-15T10:14:01.044Z'
+}
+{
+  message: 'Warn Logger',
+  level: 'warn',
+  timestamp: '2026-06-15T10:21:14.551Z'
+}
+{
+  message: 'Error Logger',
+  level: 'error',
+  timestamp: '2026-06-15T10:21:14.552Z'
+}
+{
+  message: 'Info Logger',
+  level: 'info',
+  timestamp: '2026-06-15T10:21:14.553Z'
+}
+{
+  message: 'Warn Logger',
+  level: 'warn',
+  timestamp: '2026-06-15T10:23:39.956Z'
+}
+{
+  message: 'Error Logger',
+  level: 'error',
+  timestamp: '2026-06-15T10:23:39.958Z'
+}
+{
+  message: 'Info Logger',
+  level: 'info',
+  timestamp: '2026-06-15T10:23:39.959Z'
+}
+{
+  message: 'Warn Logger',
+  level: 'warn',
+  timestamp: '2026-06-15T10:29:14.908Z'
+}
+{
+  message: 'Error Logger',
+  level: 'error',
+  timestamp: '2026-06-15T10:29:14.910Z'
+}
+{
+  message: 'Info Logger',
+  level: 'info',
+  timestamp: '2026-06-15T10:29:14.910Z'
+}

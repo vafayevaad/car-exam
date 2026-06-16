@@ -180,21 +180,35 @@ const changePassword = async (req, res, next) => {
 
 const getProfile = async (req, res, next) => {
   try {
-    const { id } = req.user
+    const { id } = req.user;
 
-    const user = await UserSchema.findById(id).select("-password -otp -otpTime")
-    if (!user) throw CustomErrorHandler.NotFound("User not found")
+    const user = await UserSchema.findById(id)
+      .select("-password -otp -otpTime");
 
-    const cars = await CarSchema.find()
-    const brands = await BrandSchema.find()
+    if (!user) {
+      throw CustomErrorHandler.NotFound("User not found");
+    }
 
-    res.status(200).json({
+    let response = {
       user,
-      cars,
-      brands,
-    })
+    };
+
+    if (user.role === "admin") {
+      const cars = await CarSchema.find({
+        createdBy: user._id,
+      });
+
+      const brands = await BrandSchema.find({
+        createdBy: user._id,
+      });
+
+      response.cars = cars;
+      response.brands = brands;
+    }
+
+    res.status(200).json(response);
   } catch (error) {
-    next(error)
+    next(error);
   }
 }
 

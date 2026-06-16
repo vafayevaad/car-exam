@@ -2,12 +2,33 @@ const mongoose = require("mongoose")
 
 const userSchema = new mongoose.Schema(
   {
-    username: { type: String, required: true },
-    email: { type: String, required: true, unique: true },
-    password: { type: String, required: true },
-    role: { type: String, enum: ["admin", "user"], default: "user" },
-    otp: { type: String, default: "" },
-    otpTime: { type: Number, default: 0 },
+    username: { 
+      type: String, 
+      required: true 
+    },
+    email: { 
+      type: String, 
+      required: true, 
+      unique: true 
+    },
+    password: { 
+      type: String, 
+      required: true 
+    },
+    role: { 
+      type: String, 
+      enum: 
+        ["admin", "user"], 
+      default: "user" 
+      },
+    otp: { 
+      type: String, 
+      default: null
+    },
+    otpTime: { 
+      type: Date, 
+      default: null
+    },
   },
   { timestamps: true }
 )

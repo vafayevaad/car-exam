@@ -25,19 +25,29 @@ const getOneBrand = async (req, res, next) => {
 const addBrand = async (req, res, next) => {
   try {
     const { name } = req.body;
-    if (!name) throw CustomErrorHandler.BadRequest("Name is required");
+
+    if (!name) {
+      throw CustomErrorHandler.BadRequest("Name is required");
+    }
 
     const existingBrand = await BrandSchema.findOne({ name });
-    if (existingBrand) throw CustomErrorHandler.BadRequest("Brand already exists");
+    if (existingBrand) {
+      throw CustomErrorHandler.BadRequest("Brand already exists");
+    }
 
-    if (!req.file) throw CustomErrorHandler.BadRequest("Logo is required");
+    if (!req.file) {
+      throw CustomErrorHandler.BadRequest("Logo is required");
+    }
 
     await BrandSchema.create({
       name,
       logo: "http://localhost:4001/images/" + req.file.filename,
+      createdBy: req.user.id
     });
 
-    res.status(201).json({ message: "Brand added" });
+    res.status(201).json({ 
+      message: "Brand added"
+     });
   } catch (error) {
     next(error);
   }
